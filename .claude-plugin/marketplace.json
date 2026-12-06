@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "firdavs-hasan",
+  "description": "Firdavs Hasan's Claude Code plugins — practical, battle-tested tooling for shipping real products.",
+  "owner": {
+    "name": "Firdavs Hasan"
+  },
+  "plugins": [
+    {
+      "name": "firdavs-hasan-seo",
+      "description": "Technical SEO & GEO toolkit — audit a site, write correct meta tags + JSON-LD, build typed sitemaps/robots/pagination, and optimize for AI search. Battle-tested on a 500k-page Next.js storefront.",
+      "author": {
+        "name": "Firdavs Hasan"
+      },
+      "category": "productivity",
+      "keywords": ["seo", "geo", "sitemap", "json-ld", "structured-data", "meta-tags", "nextjs", "google-search-console"],
+      "source": "./plugins/seo"
+    }
+  ]
+}
