@@ -86,10 +86,10 @@ anything. The usual false positives:
 
 - **"Canonical in `<body>`, Google ignores it"** — only true if it's in `<body>`
   for **Googlebot**. SSR/streaming frameworks legitimately flush metadata after
-  `<body>` opens for a normal **browser** UA; that's fine. Always run
-  `audit.mjs --crawler googlebot` AND a plain browser fetch and compare. If the
-  canonical is in `<head>` for Googlebot, there is no bug — a tool that sniffed a
-  browser is lying to you.
+  `<body>` opens for a normal **browser** UA; that's fine. Always fetch once as
+  Googlebot (see `audit-method.md`) AND once as a plain browser, and compare. If
+  the canonical is in `<head>` for Googlebot, there is no bug — a tool that
+  sniffed a browser is lying to you.
 - **Large "Duplicate / no canonical" counts** — GSC numbers lag crawling by days
   to weeks. A big duplicate count right after you shipped a fix almost always
   reflects **pre-fix crawls**. Check a sample of the actual URLs live as

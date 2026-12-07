@@ -8,7 +8,7 @@ battle-tested practice from running SEO on a ~500,000-page Next.js 15 storefront
 
 | Skill | Invoke | What it does |
 |---|---|---|
-| **seo-audit** | `firdavs-hasan-seo:seo-audit` | Fetch the real HTML a crawler sees and diagnose indexing problems — head-vs-body metadata, status codes, canonical, H1, JSON-LD, sitemap health. Includes a zero-dependency Node checker and a Google Search Console decoder. |
+| **seo-audit** | `firdavs-hasan-seo:seo-audit` | Fetch the real HTML a crawler sees and diagnose indexing problems — head-vs-body metadata, status codes, canonical, H1, JSON-LD, sitemap health. Includes the exact fetch-and-extract method (with a ready-to-run checker you can save locally) and a Google Search Console decoder. |
 | **seo-meta** | `firdavs-hasan-seo:seo-meta` | Write correct title/canonical/robots/OG and JSON-LD structured data (Product, Organization, WebSite, Breadcrumb, FAQ). Ready-to-fill templates + the validity rules Google enforces. |
 | **seo-sitemap** | `firdavs-hasan-seo:seo-sitemap` | Typed/sharded sitemaps with real `lastmod`, robots.txt policy, and the full canonical/pagination decision table (page=1 → 301, page=N self-canonical, past-end 404, filter/param handling). |
 | **seo-geo** | `firdavs-hasan-seo:seo-geo` | Generative Engine Optimization — get cited by ChatGPT, Perplexity, Google AI Overviews and Claude. llms.txt, quotable content, off-site corroboration, and a strict truthfulness rule. |

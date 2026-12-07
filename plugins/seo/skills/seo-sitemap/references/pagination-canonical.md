@@ -27,21 +27,22 @@ Apply per URL class. "canonical" = the `<link rel=canonical>` target.
 - **Don't let tracking params fork the page**: treat utm/gclid/fbclid as
   non-identifying — same canonical as the clean URL, never a "filtered" variant.
 
-## Verification (run after deploy, swap in a real path)
-```bash
-# page=1 must be a single 301 to the clean URL
-curl -sI "https://example.com/brands/nike?page=1" | grep -iE "^HTTP|^location"
+## Verification (after deploy, on a real path)
 
-# page=2 must be 200 AND self-canonical AND different items than page 1
-node ../../seo-audit/scripts/audit.mjs "https://example.com/brands/nike" "https://example.com/brands/nike?page=2"
-# → compare the two: canonical of page 2 should be .../?page=2, product set should differ
+Three checks must pass before shipping a pagination change. Fetch each URL and
+read the response — the `seo-audit` skill's method (`audit-method.md`) covers how
+to see status chains and canonicals.
 
-# past the last page must be a real 404
-curl -sI "https://example.com/brands/nike?page=99999" | grep -iE "^HTTP"
-```
-All three passing is the gate before shipping a pagination change. On a large
-catalog this is where most "duplicate" and "crawled – not indexed" GSC issues
-actually come from.
+1. **`?page=1` → a single 301 to the clean URL.** Fetch headers only for
+   `/brands/nike?page=1` and confirm one `301` with `Location: /brands/nike`.
+2. **`?page=2` → 200, self-canonical, different items.** Fetch `/brands/nike`
+   and `/brands/nike?page=2`; the page-2 canonical should be `.../?page=2`, and
+   its product set must differ from page 1.
+3. **Past the last page → a real 404.** Fetch headers for `/brands/nike?page=99999`
+   and confirm the HTTP status line is `404`.
+
+On a large catalog this is where most "duplicate" and "crawled – not indexed"
+GSC issues actually come from.
 
 ## Next.js note on the 404
 The 404 *status* must be real even if the body renders on the client (streaming

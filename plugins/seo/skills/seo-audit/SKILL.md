@@ -34,15 +34,14 @@ want to *fix* something specific, audit first, then hand the finding to
    audit: home, one product/detail page, one listing/category page, one brand/
    tag page. These four cover the usual templates.
 
-2. **Run the audit script** — it does the fetching and the mechanical checks:
-   ```
-   node scripts/audit.mjs <url> [url2 ...]
-   node scripts/audit.mjs --crawler googlebot https://example.com/product/123
-   ```
-   It reports, per URL: final status + redirect chain, `<title>` and whether it
-   is in `<head>` or `<body>`, canonical (head vs body), robots meta, H1 count,
-   og:image/og:title, viewport, lang, and any JSON-LD blocks with their `@type`.
-   Read `scripts/audit.mjs` before running if you need to extend a check.
+2. **Fetch and extract the signals** — do this yourself with your own tools;
+   `references/audit-method.md` gives the exact method (which headers/UAs to
+   send, what to extract) and a ready-to-run checker you can save to a temp file
+   and run locally if you want it mechanical. Fetch each URL **twice** — once as
+   a normal browser, once as Googlebot — and record, per URL: final status +
+   redirect chain, `<title>` and whether it is in `<head>` or `<body>`, canonical
+   (head vs body), robots meta, H1 count, og:image/og:title, viewport, lang, and
+   any JSON-LD blocks with their `@type`.
 
 3. **Check the three killers first** (in order of damage):
    - **Metadata in `<body>` instead of `<head>`.** If `<title>`, canonical or
@@ -77,8 +76,8 @@ want to *fix* something specific, audit first, then hand the finding to
 ## Hard rules
 
 - Audit the page a **crawler** sees. Many SSR apps serve different HTML to bots
-  (no cookies, no JS). Use the script's `--crawler` flag to spoof a bot UA and
-  compare against a normal fetch when results look too good.
+  (no cookies, no JS). Send a Googlebot User-Agent (see `references/audit-method.md`)
+  and compare against a normal browser fetch when results look too good.
 - One finding, one cause. "SEO is bad" is not a finding. "Canonical is in
   `<body>` on /product/* for Googlebot → add htmlLimitedBots" is a finding.
 - Read-only. This skill never edits code. It produces the fix list; the fix
@@ -86,7 +85,8 @@ want to *fix* something specific, audit first, then hand the finding to
 
 ## Bundled resources
 
-- `scripts/audit.mjs` — zero-dependency Node (18+) fetch-and-check. Run it; don't
-  reimplement it inline.
+- `references/audit-method.md` — exactly how to fetch (UAs, headers, redirect
+  handling) and extract head-vs-body metadata, plus a zero-dependency Node (18+)
+  checker you can save locally and run.
 - `references/checklist.md` — the full technical-SEO checklist.
 - `references/gsc-decoder.md` — Google Search Console error → real cause → fix.

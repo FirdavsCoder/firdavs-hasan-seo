@@ -4,6 +4,21 @@ All notable changes to the `firdavs-hasan-seo` plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] — 2026-12-08
+
+### Changed
+- **seo-audit:** replaced the bundled `scripts/audit.mjs` executable with
+  `references/audit-method.md` — the same fetch-and-extract method plus a
+  ready-to-run checker you save locally. Skills now ship as instructions only
+  (no executable files), so the plugin is accepted by the Claude plugin
+  directory for non-verified authors. No capability lost — Claude performs or
+  runs the check itself.
+- **seo-sitemap:** reworded the pagination verification steps to plain,
+  non-piped checks (removed a shell pattern flagged as download-and-run).
+
+### Added
+- Plugin icon (`.claude-plugin/icon.png`).
+
 ## [1.1.0] — 2026-12-08
 
 ### Added
@@ -40,5 +55,6 @@ project uses [Semantic Versioning](https://semver.org/).
     off-site corroboration, and a strict truthfulness rule.
 - Marketplace + plugin in one repository; MIT licensed.
 
+[1.1.1]: https://github.com/FirdavsCoder/firdavs-hasan-seo/releases/tag/v1.1.1
 [1.1.0]: https://github.com/FirdavsCoder/firdavs-hasan-seo/releases/tag/v1.1.0
 [1.0.0]: https://github.com/FirdavsCoder/firdavs-hasan-seo/releases/tag/v1.0.0

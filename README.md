@@ -2,7 +2,7 @@
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-6C3CE9)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Skills](https://img.shields.io/badge/skills-4-brightgreen)](plugins/seo/skills)
-[![Version](https://img.shields.io/badge/version-1.1.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.1-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/FirdavsCoder/firdavs-hasan-seo?style=social)](https://github.com/FirdavsCoder/firdavs-hasan-seo/stargazers)
 
@@ -46,10 +46,12 @@ lessons generalize even though they were earned on one.
 ## See it work
 
 Ask Claude to audit any URL — `seo-audit` fetches the real HTML a crawler sees
-and reports what actually decides indexing (not what the framework claims):
+and reports what actually decides indexing (not what the framework claims). The
+skill does the fetching with Claude's own tools; it also ships a ready-to-run
+checker in `references/audit-method.md` you can save locally, e.g.:
 
 ```
-$ node audit.mjs --crawler googlebot https://pont.uz/
+$ node seo-audit-check.mjs --crawler googlebot https://pont.uz/
 
 ======================================================================
 URL: https://pont.uz/   [crawler: googlebot]
@@ -103,7 +105,7 @@ firdavs-hasan-seo/
     └── seo/                          # the firdavs-hasan-seo plugin
         ├── .claude-plugin/plugin.json
         └── skills/
-            ├── seo-audit/            # SKILL.md + scripts/audit.mjs + references/
+            ├── seo-audit/            # SKILL.md + references/ (checklist, gsc-decoder, audit-method)
             ├── seo-meta/             # SKILL.md + references/
             ├── seo-sitemap/          # SKILL.md + references/
             └── seo-geo/              # SKILL.md + references/
