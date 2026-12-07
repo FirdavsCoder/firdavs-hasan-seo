@@ -10,6 +10,33 @@ Technical SEO & GEO toolkit — four skills: **seo-audit**, **seo-meta**,
 **seo-sitemap**, **seo-geo**. Built from real work on a ~500k-page Next.js 15
 storefront. See [`plugins/seo/README.md`](plugins/seo/README.md).
 
+## Why this plugin
+
+Most SEO advice is generic checklists you already know. This plugin is the
+opposite: it encodes the **specific traps that cost real debugging time** on a
+live, ~500,000-page Next.js 15 storefront — the kind of thing you only learn by
+shipping, breaking, and reading Google Search Console at 3am.
+
+A few examples it will save you from:
+
+- **The invisible indexing killer:** Next.js 13–15 App Router streams metadata
+  into `<body>` for Googlebot (not on React's `htmlLimitedBots` allowlist), so
+  your canonical/robots/title are silently ignored — while your browser shows
+  them perfectly in `<head>`. One `next.config.ts` line fixes a sitewide outage.
+- **The soft-404 factory:** a catch-all route that returns `200 + indexable` for
+  *any* path (including mistyped/translated slugs) quietly mints infinite fake
+  pages and poisons Google's trust in the whole section.
+- **The CTR trap:** bare brand/entity titles pull huge impressions and ~0%
+  clicks; adding a local + intent qualifier ("+city", "buy original") moves the
+  same pages to 10–48% CTR.
+- **False alarms:** half of what GSC and SEO tools flag is stale or wrong — the
+  audit skill teaches you to reproduce it live as Googlebot before burning a
+  release on a non-bug.
+
+Each skill is **self-contained, runnable, and opinionated** — it tells you the
+decision that worked, not ten options. Use it on any web/Next.js project; the
+lessons generalize even though they were earned on one.
+
 ## Install
 
 This repo is both a Claude Code **marketplace** and the plugins inside it.
