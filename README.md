@@ -1,5 +1,11 @@
 # Firdavs Hasan — Claude Code plugins
 
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-6C3CE9)](https://docs.claude.com/en/docs/claude-code/plugins)
+[![Skills](https://img.shields.io/badge/skills-4-brightgreen)](plugins/seo/skills)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/FirdavsCoder/firdavs-hasan-seo?style=social)](https://github.com/FirdavsCoder/firdavs-hasan-seo/stargazers)
+
 A personal marketplace of Claude Code plugins. Practical, battle-tested tooling
 for shipping real products.
 
@@ -36,6 +42,37 @@ A few examples it will save you from:
 Each skill is **self-contained, runnable, and opinionated** — it tells you the
 decision that worked, not ten options. Use it on any web/Next.js project; the
 lessons generalize even though they were earned on one.
+
+## See it work
+
+Ask Claude to audit any URL — `seo-audit` fetches the real HTML a crawler sees
+and reports what actually decides indexing (not what the framework claims):
+
+```
+$ node audit.mjs --crawler googlebot https://pont.uz/
+
+======================================================================
+URL: https://pont.uz/   [crawler: googlebot]
+  Status chain: 200
+  Final: 200 text/html; charset=utf-8
+  title [head]: Pont — оригинальная брендовая одежда и кроссовки в Ташкенте
+  ok  canonical in <head>: https://pont.uz
+  ok  title placement
+  robots [none]: (default index,follow)
+  ok  H1 count = 1
+  lang: ru   viewport: ok
+  og:image: https://pont.uz/og-default.png
+  JSON-LD: OnlineStore
+  JSON-LD: WebSite
+  JSON-LD: FAQPage
+
+Tip: run again with --crawler googlebot and compare. If canonical/title
+move to <BODY> for googlebot but not browser, that's your indexing bug.
+```
+
+That one `⚠️ canonical in <BODY>` line — when it shows up only for Googlebot —
+is the Next.js streaming-metadata bug that silently de-indexes whole sites. The
+other three skills then fix whatever the audit finds.
 
 ## Install
 
