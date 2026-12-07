@@ -78,6 +78,38 @@ GSC's wording rarely names the real cause. Map the complaint → cause → fix s
   not a crawl bug. Don't chase a phantom technical fix.
 - Fix: none technical — it's a ranking/content question.
 
+## FALSE ALARMS — verify before you "fix" (this saves days)
+
+GSC and generic SEO tools throw confident warnings that are often wrong or
+already fixed. Confirm against the **live page as Googlebot** before changing
+anything. The usual false positives:
+
+- **"Canonical in `<body>`, Google ignores it"** — only true if it's in `<body>`
+  for **Googlebot**. SSR/streaming frameworks legitimately flush metadata after
+  `<body>` opens for a normal **browser** UA; that's fine. Always run
+  `audit.mjs --crawler googlebot` AND a plain browser fetch and compare. If the
+  canonical is in `<head>` for Googlebot, there is no bug — a tool that sniffed a
+  browser is lying to you.
+- **Large "Duplicate / no canonical" counts** — GSC numbers lag crawling by days
+  to weeks. A big duplicate count right after you shipped a fix almost always
+  reflects **pre-fix crawls**. Check a sample of the actual URLs live as
+  Googlebot; if they're clean now, it's stale → just hit "Validate fix", change
+  no code.
+- **"Performance is why we rank lower on desktop/mobile"** — usually NOT the
+  cause. If Core Web Vitals already pass (LCP/CLS/TBT green), the bot HTML equals
+  the browser HTML (no UA sniffing / matchMedia-gated content), and the page
+  shows at least as much text/links as the better-ranking variant, then the
+  lever is **query mix / SERP features / internal links / content**, not CWV.
+  Don't rebuild your images chasing a position gap performance didn't cause.
+- **A soft-404 that is `noindex`** — a page that returns 200 but is marked
+  `noindex,nofollow` won't get indexed anyway, so it's low-risk. Prefer a true
+  404, but a noindexed soft-404 is far less harmful than an **indexable** one
+  (the dangerous kind is a catch-all that returns 200 + self-canonical + index
+  for garbage URLs — see `seo-sitemap` soft-404/link-registry rule).
+
+Rule of thumb: **reproduce the problem on the live URL as a bot first.** If you
+can't reproduce it, it's stale or a tool artifact — don't spend a release on it.
+
 ## Workflow note
 After deploying a fix, the page cache in GSC is stale. The user clicks
 **"Validate fix"** in GSC — that's their action, not something code can trigger.

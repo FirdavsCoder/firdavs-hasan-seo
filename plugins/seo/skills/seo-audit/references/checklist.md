@@ -48,6 +48,7 @@ Each line: what to verify → why it matters.
 ## Internal linking
 - [ ] Important pages are reachable by real `<a href>` links in the server HTML (not click-only JS). Orphan pages (0 internal links) barely rank.
 - [ ] Breadcrumb links point at indexable canonical URLs, not noindexed param pages.
+- [ ] No internal links to computed/translit slugs that hit a catch-all soft-404 (test a garbage path like `/catalog/zzz` — if it returns 200+indexable, you have a soft-404 factory; see `seo-sitemap`).
 
 ## GEO / AI search (hand to seo-geo)
 - [ ] `/llms.txt` present and truthful.

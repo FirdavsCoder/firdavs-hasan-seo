@@ -55,6 +55,31 @@ should behave for crawlers. For the per-page canonical/robots *tag*, that's
 - Don't `Disallow` a URL you also want `noindex`'d — if it's blocked, Google
   can't see the noindex. Allow + noindex, or disallow, not both.
 
+## Catch-all routes & internal links (the soft-404 factory)
+
+A catch-all route (`/catalog/[...path]`, `/[...slug]`) that renders a 200 for
+**any** path is a soft-404 factory: every garbage or mistyped URL returns 200,
+self-canonical, and indexable. Crawlers (and your own bad internal links) then
+mint infinite fake indexable URLs, and Google learns to distrust the whole
+section. This bit a real storefront hard — translated/transliterated slugs
+(`/catalog/odezhda`, `/catalog/sumki`) all resolved 200+index, but only the
+canonical English roots (`/catalog/shoes|clothing|accessories`) were real.
+
+Two defenses, use both:
+
+1. **Unknown paths must not be indexable 200.** Make an unrecognized catch-all
+   path a real 404 (or at least `noindex`). Only the canonical path form is
+   indexable; aliases/translit forms 301 to it or 404.
+2. **Build internal links from a frozen registry, never from computed slugs.**
+   Keep an explicit `SEO_LINKS` registry of known-good, indexable, 200 targets
+   and a pure `buildLinks(key)` function. Never `slugify(name)` or translate a
+   label into a URL at render time — that's how you ship links to pages that
+   don't exist. Guard it with a test: every href the code can emit must be in
+   the registry (a mutation test catches drift).
+
+Orphan pages (0 internal links) barely rank; junk links (to soft-404s) poison
+trust. Link deliberately, from a registry, to canonical targets only.
+
 ## Canonical & pagination policy (the hard part)
 
 Decide these once, apply across templates. Defaults that survived a real audit:

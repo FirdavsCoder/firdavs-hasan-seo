@@ -6,9 +6,11 @@ description: >-
   (Product, Organization, WebSite, BreadcrumbList, FAQPage, ItemList). Use this
   WHENEVER the user wants to "add meta tags", "fix my title/description", "add
   structured data / JSON-LD / schema", "get rich results / merchant listings",
-  "fix og:image / social preview", "canonical tag", "robots meta", or
-  implement the fixes seo-audit surfaced. Covers the Next.js App Router
-  `generateMetadata` + streaming-metadata gotchas that silently break indexing.
+  "fix og:image / social preview", "canonical tag", "robots meta", "write
+  brand/category/landing-page SEO text", "pages get impressions but no clicks /
+  low CTR", "fix thin content", or implement the fixes seo-audit surfaced.
+  Covers the Next.js App Router `generateMetadata` + streaming-metadata gotchas
+  that silently break indexing, plus landing-page content and titles that click.
 ---
 
 # seo-meta
@@ -45,6 +47,15 @@ wrong, run `seo-audit`. Sitemaps/robots.txt/pagination live in `seo-sitemap`.
    Normalize messy source names (CJK-only names, duplicated brand tokens like
    "Jordan Air Jordan", stray article codes in the title) before they ship.
 
+5. **Titles carry a local + intent qualifier, not the bare entity.** Real
+   Search Console data: bare entity titles ("Nike", "Zara") get huge impressions
+   and near-0% CTR; "+city / +country / buy / original" variants click at
+   10–48%. Template titles/H1 toward the query that actually converts. Full
+   lesson + the landing-page content pattern (thin brand/category pages → H1 +
+   intro + FAQ + JSON-LD, with gating, governance and a truthfulness filter) is
+   in `references/landing-page-content.md` — read it before writing brand,
+   category or collection landing metadata.
+
 ## Next.js App Router traps (read if the stack is Next 13–15)
 
 - **Streaming metadata → `<body>` for Googlebot.** Next flushes
@@ -80,3 +91,7 @@ wrong, run `seo-audit`. Sitemaps/robots.txt/pagination live in `seo-sitemap`.
   BreadcrumbList, FAQPage, ItemList, OnlineStore.
 - `references/structured-data-rules.md` — the validity rules Google enforces
   (merchant listings, sku sanitization, price visibility, when NOT to add a type).
+- `references/landing-page-content.md` — turning thin brand/category/collection
+  pages into ranking landing pages: the content block + FAQ pattern, titles that
+  earn clicks, hard gating, category-appropriate FAQ, truthfulness filter, and
+  human approval before publish.
