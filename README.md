@@ -2,7 +2,7 @@
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-6C3CE9)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Skills](https://img.shields.io/badge/skills-4-brightgreen)](plugins/seo/skills)
-[![Version](https://img.shields.io/badge/version-1.1.1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.2-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/FirdavsCoder/firdavs-hasan-seo?style=social)](https://github.com/FirdavsCoder/firdavs-hasan-seo/stargazers)
 

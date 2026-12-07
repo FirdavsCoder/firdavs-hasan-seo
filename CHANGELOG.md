@@ -4,6 +4,13 @@ All notable changes to the `firdavs-hasan-seo` plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] — 2026-12-08
+
+### Removed
+- `.claude-plugin/icon.png` — the Claude plugin directory refuses binary
+  images/fonts it can't scan. The repo is now text-only (`.md` + `.json`); the
+  listing icon is set through the developer portal instead of committed.
+
 ## [1.1.1] — 2026-12-08
 
 ### Changed
@@ -55,6 +62,7 @@ project uses [Semantic Versioning](https://semver.org/).
     off-site corroboration, and a strict truthfulness rule.
 - Marketplace + plugin in one repository; MIT licensed.
 
+[1.1.2]: https://github.com/FirdavsCoder/firdavs-hasan-seo/releases/tag/v1.1.2
 [1.1.1]: https://github.com/FirdavsCoder/firdavs-hasan-seo/releases/tag/v1.1.1
 [1.1.0]: https://github.com/FirdavsCoder/firdavs-hasan-seo/releases/tag/v1.1.0
 [1.0.0]: https://github.com/FirdavsCoder/firdavs-hasan-seo/releases/tag/v1.0.0

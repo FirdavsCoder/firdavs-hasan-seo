@@ -1,7 +1,7 @@
 {
   "name": "firdavs-hasan-seo",
   "description": "Technical SEO & GEO toolkit. Four skills: seo-audit (diagnose a live page/site), seo-meta (title/canonical/robots/OG + JSON-LD structured data), seo-sitemap (typed sitemaps, robots.txt, canonical & pagination rules), seo-geo (optimize to be cited by AI search). Encodes real gotchas from a 500k-page Next.js 15 storefront.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": {
     "name": "Firdavs Hasan"
   },
