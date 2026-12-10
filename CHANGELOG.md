@@ -4,6 +4,13 @@ All notable changes to the `firdavs-hasan-seo` plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.4] — 2026-12-11
+
+### Changed
+- Reworded the one remaining avoidable `schema.org` mention in `seo-meta/SKILL.md`
+  to "structured-data types". The only web addresses now left in any skill file
+  are the mandatory `schema.org` identifiers inside the JSON-LD templates.
+
 ## [1.1.3] — 2026-12-11
 
 ### Changed

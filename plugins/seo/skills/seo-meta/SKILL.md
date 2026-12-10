@@ -2,8 +2,8 @@
 name: seo-meta
 description: >-
   Write correct, deduplicated page metadata and JSON-LD structured data —
-  title, description, canonical, robots, Open Graph / Twitter, and schema.org
-  (Product, Organization, WebSite, BreadcrumbList, FAQPage, ItemList). Use this
+  title, description, canonical, robots, Open Graph / Twitter, and structured-data
+  types (Product, Organization, WebSite, BreadcrumbList, FAQPage, ItemList). Use this
   WHENEVER the user wants to "add meta tags", "fix my title/description", "add
   structured data / JSON-LD / schema", "get rich results / merchant listings",
   "fix og:image / social preview", "canonical tag", "robots meta", "write
