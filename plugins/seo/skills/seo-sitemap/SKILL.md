@@ -48,7 +48,8 @@ should behave for crawlers. For the per-page canonical/robots *tag*, that's
 - Production `robots.txt` must **not** be `Disallow: /`. That staging default
   leaking to prod de-indexes the whole site. (A dev/staging host SHOULD serve
   `Disallow: /` — just never the production host.)
-- Point to the sitemap: `Sitemap: https://example.com/sitemap-index.xml`.
+- Point to the sitemap with a `Sitemap:` line giving the absolute URL of your
+  sitemap index.
 - Disallow genuinely useless crawl traps (internal search, cart, checkout,
   infinite filter combinations) — but prefer canonical consolidation over
   blocking when the page has link equity.

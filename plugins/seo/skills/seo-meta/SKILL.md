@@ -63,8 +63,8 @@ wrong, run `seo-audit`. Sitemaps/robots.txt/pagination live in `seo-sitemap`.
   allowlist. Googlebot is **not** on it by default, so canonical/robots/title
   land in `<body>` and Google ignores them. Add Googlebot (and other crawlers
   you care about) to `htmlLimitedBots` in `next.config.ts`. This is the single
-  highest-impact head fix on App Router. Verify with
-  `seo-audit --crawler googlebot`.
+  highest-impact head fix on App Router. Verify by auditing the page as
+  Googlebot with `seo-audit`.
 - Use the `metadata` export / `generateMetadata` — do not hand-write `<head>`
   tags in the body of a component; they won't be hoisted reliably.
 - `alternates.canonical` sets the canonical; `robots` sets the robots meta. Keep

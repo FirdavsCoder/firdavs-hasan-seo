@@ -42,7 +42,7 @@ product catalog). Break one and the rich result silently drops.
 ## General
 - Valid JSON only — a single trailing comma kills the whole block. The
   `seo-audit` script flags parse failures; also test at
-  search.google.com/test/rich-results.
+  Google's Rich Results Test.
 - Absolute URLs everywhere (`item`, `url`, `image`, `logo`).
 - Keep JSON-LD values consistent with the visible page. Mismatch = "content
   mismatch" penalty, not a boost.

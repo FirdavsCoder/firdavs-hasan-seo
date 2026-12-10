@@ -4,6 +4,17 @@ All notable changes to the `firdavs-hasan-seo` plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.3] — 2026-12-11
+
+### Changed
+- Removed non-essential web addresses and shell/command snippets from the skill
+  files for Claude plugin directory compliance: the `seo-audit` method is now
+  pure prose (no embedded script, no example User-Agent URLs, no curl); example
+  site URLs in JSON-LD and llms.txt templates use a `{{SITE}}` placeholder;
+  install/validation commands live only in the top-level README. The required
+  `schema.org` structured-data identifiers remain — they are the mandatory
+  vocabulary for JSON-LD and cannot be removed without breaking the feature.
+
 ## [1.1.2] — 2026-12-08
 
 ### Removed

@@ -35,9 +35,8 @@ want to *fix* something specific, audit first, then hand the finding to
    tag page. These four cover the usual templates.
 
 2. **Fetch and extract the signals** — do this yourself with your own tools;
-   `references/audit-method.md` gives the exact method (which headers/UAs to
-   send, what to extract) and a ready-to-run checker you can save to a temp file
-   and run locally if you want it mechanical. Fetch each URL **twice** — once as
+   `references/audit-method.md` gives the exact method (which headers and
+   User-Agents to send, what to extract). Fetch each URL **twice** — once as
    a normal browser, once as Googlebot — and record, per URL: final status +
    redirect chain, `<title>` and whether it is in `<head>` or `<body>`, canonical
    (head vs body), robots meta, H1 count, og:image/og:title, viewport, lang, and
@@ -85,8 +84,7 @@ want to *fix* something specific, audit first, then hand the finding to
 
 ## Bundled resources
 
-- `references/audit-method.md` — exactly how to fetch (UAs, headers, redirect
-  handling) and extract head-vs-body metadata, plus a zero-dependency Node (18+)
-  checker you can save locally and run.
+- `references/audit-method.md` — exactly how to fetch (User-Agents, headers,
+  redirect handling) and extract head-vs-body metadata.
 - `references/checklist.md` — the full technical-SEO checklist.
 - `references/gsc-decoder.md` — Google Search Console error → real cause → fix.

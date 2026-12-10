@@ -37,8 +37,8 @@ is emitting spam, so the safe default is "emit nothing".)
 ## Titles that earn clicks (the CTR lesson)
 Real 28-day Search Console data: **bare entity names** ("Nike", "Zara") pull
 huge impressions and **near-0% CTR** — you rank but nobody clicks, because the
-query behind a bare brand is usually navigational (they want nike.com) or
-informational. The **local + intent** variants ("nike tashkent", "купить nike
+query behind a bare brand is usually navigational (they want the brand's own
+official site) or informational. The **local + intent** variants ("nike tashkent", "купить nike
 узбекистан") convert at **10–48% CTR**.
 
 So title and H1 templates should carry a geo + intent qualifier:

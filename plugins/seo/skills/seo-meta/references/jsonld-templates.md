@@ -1,8 +1,11 @@
 # JSON-LD templates
 
 Copy the block for the template, fill real values, keep it valid JSON. Use
-absolute URLs. One `<script type="application/ld+json">` per block (or combine
-with `@graph`). Validate at search.google.com/test/rich-results after shipping.
+absolute URLs for your own pages. `{{SITE}}` stands for your site origin —
+replace it. The `schema.org` values are the structured-data vocabulary and must
+stay exactly as written (they are identifiers, not links to follow). One
+structured-data script per block (or combine with `@graph`). Validate with
+Google's Rich Results Test after shipping.
 
 ## Organization (sitewide, in root layout)
 ```json
@@ -10,11 +13,11 @@ with `@graph`). Validate at search.google.com/test/rich-results after shipping.
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Your Brand",
-  "url": "https://example.com",
-  "logo": "https://example.com/logo.png",
+  "url": "{{SITE}}",
+  "logo": "{{SITE}}/logo.png",
   "sameAs": [
-    "https://www.instagram.com/yourbrand/",
-    "https://t.me/yourbrand"
+    "{{YOUR_INSTAGRAM_PROFILE}}",
+    "{{YOUR_TELEGRAM_CHANNEL}}"
   ]
 }
 ```
@@ -26,12 +29,12 @@ For a store, use `OnlineStore` (a subtype of Organization) and add
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "url": "https://example.com",
+  "url": "{{SITE}}",
   "potentialAction": {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://example.com/search?search={query}"
+      "urlTemplate": "{{SITE}}/search?search={query}"
     },
     "query-input": "required name=query"
   }
@@ -45,12 +48,12 @@ For a store, use `OnlineStore` (a subtype of Organization) and add
   "@type": "Product",
   "name": "Brand Model Name",
   "description": "Clear one-paragraph description.",
-  "image": ["https://example.com/p/123-1.jpg"],
+  "image": ["{{SITE}}/p/123-1.jpg"],
   "brand": { "@type": "Brand", "name": "Brand" },
   "sku": "CLEAN-SKU-NO-SPACES",
   "offers": {
     "@type": "Offer",
-    "url": "https://example.com/product/123",
+    "url": "{{SITE}}/product/123",
     "priceCurrency": "UZS",
     "price": "1290000",
     "availability": "https://schema.org/InStock",
@@ -94,9 +97,9 @@ When variants have different prices, use `AggregateOffer` instead of `Offer`:
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com" },
-    { "@type": "ListItem", "position": 2, "name": "Shoes", "item": "https://example.com/shoes" },
-    { "@type": "ListItem", "position": 3, "name": "Nike", "item": "https://example.com/brands/nike" }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE}}" },
+    { "@type": "ListItem", "position": 2, "name": "Shoes", "item": "{{SITE}}/shoes" },
+    { "@type": "ListItem", "position": 3, "name": "Nike", "item": "{{SITE}}/brands/nike" }
   ]
 }
 ```
@@ -124,8 +127,8 @@ search — a false claim here propagates widely.
   "@context": "https://schema.org",
   "@type": "ItemList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "url": "https://example.com/product/1" },
-    { "@type": "ListItem", "position": 2, "url": "https://example.com/product/2" }
+    { "@type": "ListItem", "position": 1, "url": "{{SITE}}/product/1" },
+    { "@type": "ListItem", "position": 2, "url": "{{SITE}}/product/2" }
   ]
 }
 ```

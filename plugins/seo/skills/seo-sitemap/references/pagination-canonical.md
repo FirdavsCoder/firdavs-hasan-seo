@@ -47,5 +47,5 @@ GSC issues actually come from.
 ## Next.js note on the 404
 The 404 *status* must be real even if the body renders on the client (streaming
 root loading state). A middleware rewrite to a notFound route, or `notFound()`
-in the route segment, gives the true status. Confirm with `curl -sI` (look at
-the HTTP line), not just the rendered page.
+in the route segment, gives the true status. Confirm with a headers-only request
+(look at the HTTP status line), not just the rendered page.
